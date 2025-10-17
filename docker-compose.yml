@@ -1,0 +1,79 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: timescale/timescaledb:latest-pg15
+    container_name: fuelshield-postgres
+    environment:
+      POSTGRES_DB: fuelshield
+      POSTGRES_USER: fuelshield
+      POSTGRES_PASSWORD: fuelshield_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./packages/shared/src/db:/docker-entrypoint-initdb.d:ro
+    networks:
+      - fuelshield-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fuelshield"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: fuelshield-redis
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - fuelshield-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  minio:
+    image: minio/minio:latest
+    container_name: fuelshield-minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: fuelshield
+      MINIO_ROOT_PASSWORD: fuelshield_dev
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    networks:
+      - fuelshield-network
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: packages/api-gateway/Dockerfile
+    container_name: fuelshield-api-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgresql://fuelshield:fuelshield_dev@postgres:5432/fuelshield
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - fuelshield-network
+
+volumes:
+  postgres_data:
+  redis_data:
+  minio_data:
+
+networks:
+  fuelshield-network:
+    driver: bridge

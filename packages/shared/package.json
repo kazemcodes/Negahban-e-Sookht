@@ -1,0 +1,38 @@
+{
+  "name": "@fuelshield/shared",
+  "version": "1.0.0",
+  "description": "Shared types and utilities for FuelShield",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "fuelshield-db": "dist/db/cli.js",
+    "fuelshield-storage": "dist/storage/init-storage.js",
+    "fuelshield-setup": "dist/infrastructure/setup.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "test": "vitest --run",
+    "test:watch": "vitest",
+    "db:migrate": "node dist/db/cli.js migrate",
+    "db:rollback": "node dist/db/cli.js rollback",
+    "db:status": "node dist/db/cli.js status",
+    "db:cleanup": "node dist/db/cli.js cleanup",
+    "db:health": "node dist/db/cli.js health",
+    "storage:init": "node dist/storage/init-storage.js",
+    "infra:setup": "node dist/infrastructure/setup.js"
+  },
+  "dependencies": {
+    "zod": "^3.22.0",
+    "pg": "^8.11.0",
+    "ioredis": "^5.3.0",
+    "@aws-sdk/client-s3": "^3.450.0",
+    "@aws-sdk/s3-request-presigner": "^3.450.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.1.6",
+    "vitest": "^1.0.0",
+    "@types/pg": "^8.10.0",
+    "@types/node": "^20.0.0"
+  }
+}

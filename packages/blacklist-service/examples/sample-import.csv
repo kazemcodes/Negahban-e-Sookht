@@ -1,0 +1,6 @@
+plateNumber,reason,expiresAt,originalPlate,region,notes
+ABC123,Suspected smuggling operation,2025-12-31T23:59:59Z,ABC-123,Tehran,High priority case - multiple violations
+XYZ789,Previous fuel theft incident,,XYZ-789,Isfahan,Monitor closely
+DEF456,Blacklisted by law enforcement,2025-06-30T23:59:59Z,DEF-456,Shiraz,Court order #12345
+GHI789,Suspicious behavior pattern,,,Mashhad,Frequent visits at odd hours
+JKL012,"Multiple violations, pump hopping",2025-03-31T23:59:59Z,JKL-012,Tabriz,Flagged by regional admin
